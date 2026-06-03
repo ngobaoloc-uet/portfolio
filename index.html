@@ -4,14 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio cá nhân: Ngô Bảo Lộc</title>
+    
+    <!-- Favicon (Icon trên tab trình duyệt) -->
+    <link rel="icon" type="image/jpeg" href="./logo-dhcn.jpg">
+
+    <!-- Thư viện FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: Inter (Tuyệt đối an toàn và hiển thị Tiếng Việt hoàn hảo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            --primary-color: #2c3e50;
-            --secondary-color: #3498db;
-            --accent-color: #27ae60;
-            --bg-color: #f4f7f6;
-            --text-color: #333333;
+            --primary-color: #0f172a; /* Slate 900 - Chuyên nghiệp, sâu sắc */
+            --secondary-color: #2563eb; /* Blue 600 - Công nghệ, hiện đại */
+            --accent-color: #10b981; /* Emerald 500 */
+            --bg-color: #f8fafc; /* Slate 50 - Sáng và sạch */
+            --text-color: #334155; /* Slate 700 - Dễ đọc */
             --card-bg: #ffffff;
         }
 
@@ -19,13 +30,13 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Inter', 'Roboto', 'Segoe UI', Arial, sans-serif;
         }
 
         body {
             background-color: var(--bg-color);
             color: var(--text-color);
-            line-height: 1.6;
+            line-height: 1.7;
             scroll-behavior: smooth;
         }
 
@@ -33,27 +44,32 @@
         header {
             background-color: var(--card-bg);
             padding: 1rem 5%;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
             position: sticky;
             top: 0;
             z-index: 1000;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            transition: all 0.3s ease;
         }
 
         .logo {
             font-size: 1.2rem;
-            font-weight: bold;
+            font-weight: 700;
             color: var(--primary-color);
             text-decoration: none;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
 
-        .logo i {
-            color: var(--secondary-color);
+        .logo img {
+            height: 42px;
+            width: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
 
         nav a {
@@ -61,54 +77,75 @@
             text-decoration: none;
             color: var(--text-color);
             font-weight: 500;
+            font-size: 0.95rem;
             transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--secondary-color);
+            transition: width 0.3s ease;
         }
 
         nav a:hover {
             color: var(--secondary-color);
         }
 
+        nav a:hover::after {
+            width: 100%;
+        }
+
         section {
-            padding: 5rem 10%;
+            padding: 6rem 10%;
         }
 
         /* Hero Section */
         .hero {
-            background: linear-gradient(rgba(44, 62, 80, 0.85), rgba(44, 62, 80, 0.85)), url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2070&auto=format&fit=crop') center/cover;
+            background: linear-gradient(rgba(15, 23, 42, 0.88), rgba(37, 99, 235, 0.7)), url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2070&auto=format&fit=crop') center/cover;
             color: white;
             text-align: center;
-            padding: 8rem 10%;
+            padding: 9rem 10%;
         }
 
         .hero h1 {
-            font-size: 2.8rem;
-            margin-bottom: 1rem;
-            letter-spacing: 1px;
+            font-size: 3.2rem;
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
         }
 
         .hero p {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             max-width: 800px;
             margin: 0 auto;
-            opacity: 0.9;
+            opacity: 0.95;
+            font-weight: 300;
         }
 
         /* Section Titles */
         .section-title {
             text-align: center;
-            font-size: 2rem;
-            margin-bottom: 3rem;
+            font-size: 2.2rem;
+            margin-bottom: 3.5rem;
             color: var(--primary-color);
             position: relative;
+            font-weight: 700;
+            letter-spacing: -0.5px;
         }
         
         .section-title::after {
             content: '';
             display: block;
-            width: 60px;
-            height: 3px;
+            width: 70px;
+            height: 4px;
             background-color: var(--secondary-color);
-            margin: 10px auto 0;
+            margin: 12px auto 0;
             border-radius: 2px;
         }
 
@@ -117,48 +154,51 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 4rem;
-            max-width: 1000px;
-            margin: 0 auto 4rem auto;
+            gap: 5rem;
+            max-width: 1100px;
+            margin: 0 auto 5rem auto;
         }
 
         .about-image {
             flex: 1;
-            max-width: 300px;
+            max-width: 320px;
         }
 
         .about-image img {
             width: 100%;
-            border-radius: 15px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
             object-fit: cover;
+            border: 4px solid white;
         }
 
         .about-text {
             flex: 2;
             font-size: 1.1rem;
-            color: #555;
+            color: #475569;
             text-align: justify;
         }
 
         /* Traits Grid */
         .traits-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
         }
 
         .trait-card {
             background-color: var(--card-bg);
-            padding: 2.5rem 2rem;
-            border-radius: 12px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            padding: 3rem 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
             text-align: center;
-            transition: transform 0.3s ease;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border: 1px solid #f1f5f9;
         }
 
         .trait-card:hover {
-            transform: translateY(-10px);
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
         }
 
         .trait-icon {
@@ -166,14 +206,15 @@
             margin-bottom: 1.5rem;
         }
         
-        .trait-card:nth-child(1) .trait-icon { color: #f39c12; }
-        .trait-card:nth-child(2) .trait-icon { color: #3498db; }
-        .trait-card:nth-child(3) .trait-icon { color: #e74c3c; }
+        .trait-card:nth-child(1) .trait-icon { color: #f59e0b; }
+        .trait-card:nth-child(2) .trait-icon { color: var(--secondary-color); }
+        .trait-card:nth-child(3) .trait-icon { color: #ef4444; }
 
         .trait-card h3 {
             color: var(--primary-color);
             margin-bottom: 1.5rem;
-            font-size: 1.3rem;
+            font-size: 1.4rem;
+            font-weight: 600;
         }
 
         .trait-card ul {
@@ -182,78 +223,112 @@
         }
 
         .trait-card ul li {
-            margin-bottom: 0.8rem;
-            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+            padding-left: 1.8rem;
             position: relative;
             font-size: 0.95rem;
+            color: #475569;
         }
 
         .trait-card ul li::before {
-            content: '•';
-            color: var(--secondary-color);
-            font-weight: bold;
-            font-size: 1.5rem;
+            content: '\f058'; /* Check-circle icon from FontAwesome */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--accent-color);
             position: absolute;
             left: 0;
-            top: -5px;
+            top: 2px;
+            font-size: 1.1rem;
         }
 
         /* Assignments / Projects Section */
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
         }
 
         .project-card {
             background-color: var(--card-bg);
-            border-radius: 10px;
-            padding: 2rem;
-            border-left: 4px solid var(--secondary-color);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.4s ease;
             position: relative;
+            border: 1px solid #f1f5f9;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary-color), #60a5fa);
+            border-radius: 16px 16px 0 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
         }
 
         .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
-            background-color: #f8fbff;
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.1);
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
         }
 
         .project-card h3 {
             color: var(--primary-color);
-            margin-bottom: 10px;
-            font-size: 1.2rem;
+            margin-bottom: 15px;
+            font-size: 1.25rem;
+            font-weight: 600;
         }
         
         .project-badge {
-            display: inline-block;
-            background-color: #e1effe;
-            color: #1e429f;
+            align-self: flex-start;
+            background-color: #eff6ff;
+            color: var(--secondary-color);
             font-size: 0.8rem;
-            padding: 3px 8px;
-            border-radius: 4px;
-            margin-bottom: 1rem;
-            font-weight: bold;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 1.2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         .project-card p {
             font-size: 0.95rem;
-            color: #666;
-            margin-bottom: 10px;
+            color: #64748b;
+            margin-bottom: 20px;
+            flex-grow: 1;
         }
 
         .click-hint {
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             color: var(--secondary-color);
-            font-style: italic;
-            display: block;
-            margin-top: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: auto;
         }
 
-        /* Modals (Popups) */
+        .project-card:hover .click-hint i {
+            transform: translateX(5px);
+        }
+
+        .click-hint i {
+            transition: transform 0.3s ease;
+        }
+
+        /* Modals (Popups) - Optimized for PDF viewing */
         .modal {
             display: none;
             position: fixed;
@@ -262,134 +337,163 @@
             top: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0,0,0,0.6);
-            backdrop-filter: blur(4px);
-            overflow: auto;
+            background-color: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(8px);
+            overflow: hidden; 
         }
 
         .modal-content {
             background-color: #fff;
-            margin: 5% auto;
-            padding: 2rem 3rem;
-            border-radius: 12px;
-            width: 85%;
-            max-width: 1000px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            margin: 2% auto; 
+            padding: 2rem 2.5rem;
+            border-radius: 20px;
+            width: 92%;
+            max-width: 1200px;
+            height: 90vh; 
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
             position: relative;
-            animation: slideDown 0.4s ease-out;
+            animation: modalFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        @keyframes slideDown {
-            from { transform: translateY(-50px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
+        @keyframes modalFadeIn {
+            from { transform: translateY(40px) scale(0.98); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
         }
 
         .close-btn {
-            color: #aaa;
-            float: right;
-            font-size: 28px;
-            font-weight: bold;
+            color: #94a3b8;
+            font-size: 32px;
+            font-weight: 300;
             cursor: pointer;
-            transition: color 0.3s;
+            transition: color 0.3s, transform 0.3s;
+            position: absolute;
+            right: 25px;
+            top: 15px;
+            z-index: 10;
+            line-height: 1;
         }
 
         .close-btn:hover {
-            color: #e74c3c;
+            color: #ef4444;
+            transform: rotate(90deg);
         }
 
         .modal h2 {
             color: var(--primary-color);
             margin-bottom: 1.5rem;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-right: 40px; 
+            font-weight: 600;
+            font-size: 1.6rem;
         }
 
         .modal-body {
-            max-height: 65vh;
+            flex-grow: 1;
             overflow-y: auto;
-            padding-right: 15px;
-            margin-bottom: 2rem;
-            color: #444;
+            margin-bottom: 1.5rem;
+            padding: 0;
+            background-color: #f8fafc;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
         }
 
-        .modal-body h3 {
-            color: var(--secondary-color);
-            margin: 1.5rem 0 0.8rem 0;
-        }
-
-        .modal-body ul {
-            padding-left: 1.5rem;
-            margin-bottom: 1rem;
-        }
-        
-        .modal-body table {
+        .pdf-viewer {
             width: 100%;
-            border-collapse: collapse;
-            margin: 1rem 0;
+            height: 100%;
+            min-height: 600px;
+            border: none;
+            display: block;
+            border-radius: 12px;
         }
         
-        .modal-body table th, .modal-body table td {
-            border: 1px solid #ddd;
-            padding: 10px;
-            font-size: 0.95rem;
-            text-align: left;
-        }
-        
-        .modal-body table th {
-            background-color: #f2f2f2;
-            color: var(--primary-color);
+        .pdf-section-title {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 20px;
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 500;
+            position: sticky;
+            top: 0;
+            z-index: 5;
         }
 
         .modal-img {
             width: 100%;
-            max-width: 800px;
-            border-radius: 8px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            margin: 1rem auto;
+            max-width: 900px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            margin: 2rem auto;
             display: block;
         }
 
         .modal-footer {
-            border-top: 1px solid #eee;
+            border-top: 1px solid #e2e8f0;
             padding-top: 1.5rem;
             text-align: right;
             display: flex;
-            gap: 10px;
+            gap: 12px;
             flex-wrap: wrap;
             justify-content: flex-end;
         }
 
         .download-btn {
-            display: inline-block;
-            background-color: var(--secondary-color);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--primary-color);
             color: white;
-            padding: 10px 20px;
-            border-radius: 5px;
+            padding: 12px 24px;
+            border-radius: 8px;
             text-decoration: none;
-            font-weight: bold;
-            transition: background 0.3s;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
         }
 
         .download-btn:hover {
-            background-color: #2980b9;
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .download-btn.primary-action {
+            background-color: var(--secondary-color);
+        }
+        .download-btn.primary-action:hover {
+            background-color: #1d4ed8;
         }
 
         /* Reflection / Conclusion Section */
         #reflection {
-            background-color: #fff;
+            background-color: white;
         }
         
         .reflection-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
         }
         
         .reflection-card {
             background-color: var(--bg-color);
-            padding: 2rem;
-            border-radius: 10px;
-            border-top: 4px solid var(--accent-color);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border-top: 5px solid var(--accent-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+
+        .reflection-card h3 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
         }
 
         /* Contact Section */
@@ -399,8 +503,9 @@
         }
 
         .contact-info {
-            margin-bottom: 2rem;
+            margin-bottom: 2.5rem;
             font-size: 1.1rem;
+            color: #475569;
         }
 
         .social-links {
@@ -414,44 +519,50 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 50px;
-            height: 50px;
-            background-color: var(--card-bg);
+            width: 55px;
+            height: 55px;
+            background-color: white;
             color: var(--primary-color);
             border-radius: 50%;
             text-decoration: none;
             font-size: 1.5rem;
-            transition: all 0.3s;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
         }
 
         .social-links a:hover {
             background-color: var(--secondary-color);
             color: white;
-            transform: scale(1.1);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 25px rgba(37, 99, 235, 0.2);
         }
 
         footer {
             background-color: var(--primary-color);
-            color: white;
+            color: #94a3b8;
             text-align: center;
-            padding: 1.5rem;
-            font-size: 0.9rem;
+            padding: 2rem;
+            font-size: 0.95rem;
         }
 
         @media (max-width: 768px) {
-            header { flex-direction: column; gap: 1rem; }
+            header { flex-direction: column; gap: 1rem; padding: 1rem; }
             nav a { margin: 0 1rem; }
-            .about-content { flex-direction: column; text-align: center; }
-            .modal-content { width: 95%; padding: 1.5rem; }
+            .hero h1 { font-size: 2.2rem; }
+            .about-content { flex-direction: column; text-align: center; gap: 2rem; }
+            .modal-content { width: 95%; height: 95vh; padding: 1.5rem; margin: 2.5vh auto; border-radius: 12px;}
             .modal-footer { justify-content: center; }
+            .section-title { font-size: 1.8rem; }
         }
     </style>
 </head>
 <body>
 
     <header>
-        <a href="#" class="logo"><i class="fa-solid fa-laptop-code"></i> Ngô Bảo Lộc - 25020681</a>
+        <a href="#" class="logo">
+            <img src="./logo-dhcn.jpg" alt="UET Logo">
+            Ngô Bảo Lộc - 25020681
+        </a>
         <nav>
             <a href="#about">Một chút về tôi</a>
             <a href="#assignments">Hồ sơ dự án</a>
@@ -462,7 +573,7 @@
 
     <section class="hero">
         <h1>Portfolio cá nhân: Ngô Bảo Lộc</h1>
-        <p>Sinh viên Trường Đại học Công nghệ - Đại học Quốc gia Hà Nội và hành trình nâng cao kĩ năng công nghệ số với học phần Công nghệ số và trí tuệ nhân tạo.</p>
+        <p>Sinh viên Trường Đại học Công nghệ (UET) - Đại học Quốc gia Hà Nội và hành trình nâng cao kĩ năng công nghệ số với học phần Công nghệ số và trí tuệ nhân tạo.</p>
     </section>
 
     <section id="about">
@@ -501,7 +612,7 @@
                 <div class="trait-icon"><i class="fa-solid fa-bullseye"></i></div>
                 <h3>Mục tiêu - Goals</h3>
                 <ul>
-                    <li>Nâng cao trình độ sử dụng công nghệ số và trí tuệ nhân tạo nhằm phục vụ cho việc học và công việc.</li>
+                    <li>Nâng cao trình độ sử dụng công nghệ số và trí tuệ nhân tạo nhằm phục vụ cho học tập và công việc.</li>
                     <li>Hình thành được tư duy số và đạo đức trong sử dụng trí tuệ nhân tạo.</li>
                     <li>Biến AI trở thành công cụ đắc lực giúp đỡ trong quá trình học tập.</li>
                 </ul>
@@ -510,249 +621,175 @@
     </section>
 
     <section id="assignments" style="background-color: var(--bg-color);">
-        <h2 class="section-title">Hồ sơ bài tập thành phần</h2>
+        <h2 class="section-title">Hồ sơ dự án</h2>
         <div class="projects-grid">
             
             <div class="project-card" onclick="openModal('modal-bai1')">
                 <span class="project-badge">Bài tập 1</span>
-                <h3>Quản lý hệ thống tệp và thư mục</h3>
-                <p>Thực hành thao tác tổ chức dữ liệu khoa học, áp dụng quy tắc đặt tên tệp chuẩn mực giúp tối ưu hóa quá trình lưu trữ.</p>
-                <span class="click-hint">Nhấn để xem chi tiết & tải file <i class="fa-solid fa-arrow-right"></i></span>
+                <h3>Thao tác cơ bản với tệp tin và thư mục</h3>
+                <p>Báo cáo thực hành thao tác tổ chức dữ liệu khoa học, áp dụng quy tắc đặt tên tệp chuẩn mực giúp tối ưu hóa quá trình lưu trữ hệ thống.</p>
+                <span class="click-hint">Đọc báo cáo PDF <i class="fa-solid fa-arrow-right-long"></i></span>
             </div>
 
             <div class="project-card" onclick="openModal('modal-bai2')">
                 <span class="project-badge">Bài tập 2</span>
-                <h3>Tìm kiếm & Đánh giá TT học thuật</h3>
-                <p>Áp dụng toán tử tìm kiếm nâng cao để thu thập và đánh giá độ tin cậy của tài liệu về Ứng dụng AI trong Thiết kế Vi mạch.</p>
-                <span class="click-hint">Nhấn để xem chi tiết & tải file <i class="fa-solid fa-arrow-right"></i></span>
+                <h3>Tìm kiếm và đánh giá thông tin học thuật</h3>
+                <p>Áp dụng toán tử tìm kiếm nâng cao để thu thập và đánh giá độ tin cậy của nguồn tài liệu về Ứng dụng AI trong Thiết kế Vi mạch.</p>
+                <span class="click-hint">Đọc báo cáo PDF <i class="fa-solid fa-arrow-right-long"></i></span>
             </div>
 
             <div class="project-card" onclick="openModal('modal-bai3')">
                 <span class="project-badge">Bài tập 3</span>
-                <h3>Viết Prompt hiệu quả với AI</h3>
-                <p>So sánh sự khác biệt khi dùng Prompt cơ bản và Prompt nâng cao (Role-prompting, Chain-of-thought) trong học tập.</p>
-                <span class="click-hint">Nhấn để xem chi tiết & tải file <i class="fa-solid fa-arrow-right"></i></span>
+                <h3>Viết Prompt hiệu quả cho các tác vụ học tập</h3>
+                <p>Nghiên cứu so sánh sự khác biệt khi dùng Prompt cơ bản và Prompt nâng cao (Role-prompting, Chain-of-thought) trong giải quyết bài tập Đại học.</p>
+                <span class="click-hint">Đọc báo cáo PDF <i class="fa-solid fa-arrow-right-long"></i></span>
             </div>
 
             <div class="project-card" onclick="openModal('modal-bai4')">
                 <span class="project-badge">Bài tập 4</span>
-                <h3>Hợp tác trực tuyến dự án nhóm</h3>
-                <p>Minh chứng quy trình sử dụng Discord, Github, Google Colab để quản lý dự án code Python tính điểm GPA.</p>
-                <span class="click-hint">Nhấn để xem chi tiết & tải file <i class="fa-solid fa-arrow-right"></i></span>
+                <h3>Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm</h3>
+                <p>Minh chứng quy trình triển khai đa nền tảng (Discord, Github, Google Colab) để quản lý đồng bộ dự án code Python tính điểm GPA.</p>
+                <span class="click-hint">Đọc báo cáo PDF <i class="fa-solid fa-arrow-right-long"></i></span>
             </div>
 
             <div class="project-card" onclick="openModal('modal-bai5')">
                 <span class="project-badge">Bài tập 5</span>
-                <h3>Sáng tạo nội dung với AI</h3>
-                <p>Trưng bày các sản phẩm nội dung (Infographic, Slide, Kịch bản) hoàn thiện nhờ sự hỗ trợ của Gemini, DALL-E và Canva AI.</p>
-                <span class="click-hint">Nhấn để xem chi tiết & tải file <i class="fa-solid fa-arrow-right"></i></span>
+                <h3>Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung</h3>
+                <p>Trưng bày các sản phẩm nội dung bao gồm Infographic, Slide và Kịch bản được hoàn thiện với sự hỗ trợ của Gemini, DALL-E, Canva AI.</p>
+                <span class="click-hint">Khám phá dự án <i class="fa-solid fa-arrow-right-long"></i></span>
             </div>
 
             <div class="project-card" onclick="openModal('modal-bai6')">
                 <span class="project-badge">Bài tập 6</span>
-                <h3>AI có trách nhiệm trong học thuật</h3>
-                <p>Nghiên cứu chính sách liêm chính của UET và đề xuất bộ quy tắc cá nhân 6 bước để sử dụng AI một cách đạo đức.</p>
-                <span class="click-hint">Nhấn để xem chi tiết & tải file <i class="fa-solid fa-arrow-right"></i></span>
+                <h3>Sử dụng AI có trách nhiệm trong học tập và nghiên cứu</h3>
+                <p>Nghiên cứu chính sách liêm chính của UET và đề xuất bộ quy tắc cá nhân 6 bước để sử dụng AI một cách an toàn, minh bạch và đạo đức.</p>
+                <span class="click-hint">Đọc báo cáo PDF <i class="fa-solid fa-arrow-right-long"></i></span>
             </div>
 
         </div>
     </section>
 
+    <!-- Modal Bài 1 -->
     <div id="modal-bai1" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('modal-bai1')">&times;</span>
-            <h2>Bài 1: Quản lý hệ thống tệp và thư mục</h2>
+            <h2>Bài 1: Thao tác cơ bản với tệp tin và thư mục</h2>
             <div class="modal-body">
-                <h3>Sự hiểu sâu sắc về Tổ chức dữ liệu & Đặt tên tệp</h3>
-                <p>Không chỉ đơn thuần là việc tạo và xóa tệp, quản lý thư mục là nền tảng để tránh thất lạc dữ liệu trong các dự án công nghệ lớn. Việc tổ chức thư mục dạng cây (Tree structure) giúp tôi dễ dàng phân loại tài nguyên.</p>
-                <ul>
-                    <li><strong>Quy tắc đặt tên khoa học:</strong> Tôi áp dụng quy chuẩn đặt tên không dấu, sử dụng dấu gạch dưới `_` để phân tách cú pháp: <code>[Phân_Loại]_[Tên_Dự_Án]_[MSSV]_[NgàyTháng]</code>. Ví dụ: <code>ThucHanh_NgoBaoLoc_25020681.txt</code>.</li>
-                    <li>Điều này đảm bảo khi hệ thống tự động sắp xếp theo Alphabet (A-Z), các tệp liên quan sẽ luôn nằm cạnh nhau, thuận tiện cho việc truy xuất trên môi trường Windows hay Linux (Ubuntu).</li>
-                </ul>
-                <h3>Minh chứng các thao tác (Tạo, Đổi tên, Copy, Xóa)</h3>
-                <p><i>(Vui lòng tải file PDF để xem toàn bộ quá trình từng thao tác chụp màn hình hệ thống File Explorer)</i></p>
+                <iframe src="./bai1.pdf" class="pdf-viewer" title="Bài 1"></iframe>
             </div>
             <div class="modal-footer">
-                <a href="./bai1.pdf" download class="download-btn"><i class="fa-solid fa-download"></i> Tải xuống bai1.pdf</a>
+                <a href="./bai1.pdf" download class="download-btn primary-action"><i class="fa-solid fa-download"></i> Tải xuống bai1.pdf</a>
             </div>
         </div>
     </div>
 
+    <!-- Modal Bài 2 -->
     <div id="modal-bai2" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('modal-bai2')">&times;</span>
-            <h2>Bài 2: Tìm kiếm và Đánh giá thông tin học thuật</h2>
+            <h2>Bài 2: Tìm kiếm và đánh giá thông tin học thuật</h2>
             <div class="modal-body">
-                <h3>Phân tích chiến lược tìm kiếm bằng Toán tử nâng cao</h3>
-                <p>Để tìm kiếm các bài báo khoa học chất lượng cao về <i>"Ứng dụng AI/Machine Learning trong Thiết kế Vi mạch (IC Design)"</i>, tôi đã kết hợp linh hoạt 4 toán tử tìm kiếm nâng cao thay vì gõ từ khóa thông thường:</p>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Toán tử</th>
-                            <th>Mục đích sử dụng</th>
-                            <th>Ví dụ câu lệnh đã dùng</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>site:</strong></td>
-                            <td>Giới hạn kết quả chỉ trả về từ các cơ sở dữ liệu học thuật hoặc tổ chức uy tín.</td>
-                            <td><code>site:ieee.org</code> hoặc <code>site:nature.com</code></td>
-                        </tr>
-                        <tr>
-                            <td><strong>filetype:</strong></td>
-                            <td>Lọc định dạng tệp để tải trực tiếp các bài nghiên cứu nguyên bản.</td>
-                            <td><code>filetype:pdf</code></td>
-                        </tr>
-                        <tr>
-                            <td><strong>intitle:</strong></td>
-                            <td>Bắt buộc tiêu đề bài báo phải chứa từ khóa cốt lõi về Học máy.</td>
-                            <td><code>intitle:"Machine Learning"</code></td>
-                        </tr>
-                        <tr>
-                            <td><strong>" " (Ngoặc kép)</strong></td>
-                            <td>Tìm kiếm chính xác một cụm thuật ngữ chuyên ngành không bị tách rời.</td>
-                            <td><code>"IC Design"</code> hoặc <code>"Electronic Design Automation"</code></td>
-                        </tr>
-                    </tbody>
-                </table>
-                <h3>Đánh giá nguồn tin</h3>
-                <p>Nghiên cứu đã đánh giá độ tin cậy của 11 tài liệu thông qua phương pháp, lượng trích dẫn, và tính cập nhật. Tôi ưu tiên các bài đăng trên Nature, IEEE và ACM để đảm bảo tính hàn lâm.</p>
+                <iframe src="./bai2.pdf" class="pdf-viewer" title="Bài 2"></iframe>
             </div>
             <div class="modal-footer">
-                <a href="./bai2.pdf" download class="download-btn"><i class="fa-solid fa-download"></i> Tải xuống bai2.pdf</a>
+                <a href="./bai2.pdf" download class="download-btn primary-action"><i class="fa-solid fa-download"></i> Tải xuống bai2.pdf</a>
             </div>
         </div>
     </div>
 
+    <!-- Modal Bài 3 -->
     <div id="modal-bai3" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('modal-bai3')">&times;</span>
             <h2>Bài 3: Viết Prompt hiệu quả cho các tác vụ học tập</h2>
             <div class="modal-body">
-                <h3>Sự so sánh sâu sắc giữa Prompt cơ bản và Prompt cải tiến</h3>
-                <p>Dưới đây là minh chứng cho thấy kỹ thuật Prompt Engineering (đặc biệt là <strong>Role-prompting</strong> và <strong>Chain-of-thought</strong>) thay đổi hoàn toàn cơ chế phản hồi của AI như thế nào, ví dụ với tác vụ: "Tạo bài tập Đại số tuyến tính".</p>
-                
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Phiên bản Prompt</th>
-                            <th>Câu lệnh (Prompt)</th>
-                            <th>Đánh giá kết quả đầu ra từ AI</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>Prompt cơ bản</strong></td>
-                            <td><i>"Tạo bài tập về nhân ma trận."</i></td>
-                            <td>AI cho ra 1-2 bài toán ngẫu nhiên, chỉ đưa ra đáp án cuối cùng. Không có giá trị nhiều cho việc tự học và tìm ra lỗi sai. Điểm đánh giá: 2/5.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Prompt Nâng cao (Kỹ thuật C.R.E.A.T.E)</strong></td>
-                            <td><i>"Đóng vai là người ra đề thi Đại số tuyến tính. Hãy tạo bộ câu hỏi 'Phép nhân ma trận' gồm 2 lý thuyết, 2 tự luận. <b>BẮT BUỘC:</b> Cung cấp đáp án chi tiết và giải thích từng bước giải (step-by-step thinking) để sinh viên đối chiếu."</i></td>
-                            <td>Kết quả hoàn hảo. Việc yêu cầu "từng bước giải" buộc AI mô phỏng lại quá trình nhân từng hàng với cột thay vì nhổ ra đáp án. Giọng điệu mang tính sư phạm. Điểm đánh giá: 5/5.</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <p><i>Kết luận:</i> AI hoạt động dựa trên xác suất từ ngữ. Việc thiết lập "ràng buộc" và "bối cảnh" giúp thu hẹp không gian tính toán của AI, từ đó giảm thiểu ảo giác (Hallucination) và tạo ra nội dung cá nhân hóa cao.</p>
+                <iframe src="./bai3.pdf" class="pdf-viewer" title="Bài 3"></iframe>
             </div>
             <div class="modal-footer">
-                <a href="./bai3.pdf" download class="download-btn"><i class="fa-solid fa-download"></i> Tải xuống bai3.pdf</a>
+                <a href="./bai3.pdf" download class="download-btn primary-action"><i class="fa-solid fa-download"></i> Tải xuống bai3.pdf</a>
             </div>
         </div>
     </div>
 
+    <!-- Modal Bài 4 -->
     <div id="modal-bai4" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('modal-bai4')">&times;</span>
             <h2>Bài 4: Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm</h2>
             <div class="modal-body">
-                <h3>Cách tối ưu hóa quy trình làm việc nhóm</h3>
-                <p>Trong dự án "Viết chương trình Python tính điểm GPA", để tránh tình trạng code đè lên nhau hay mất giao tiếp, nhóm tôi đã cấu trúc quy trình hợp tác đồng thời trên 3 nền tảng:</p>
-                <ul>
-                    <li><strong>Discord (Trung tâm giao tiếp & Quản lý):</strong> Tạo server riêng, phân chia thành các kênh rõ ràng: <code>#general</code>, <code>#tai-lieu-lien-quan</code>, và <code>#cap-nhat-tien-trinh</code>. Khi gặp lỗi logic code phức tạp, nhóm sẽ nhảy vào Voice Channel để thảo luận trực tiếp và share màn hình.</li>
-                    <li><strong>Google Colab (Code Real-time):</strong> Cả nhóm soạn thảo code chung một lúc. Tối ưu ở chỗ tính năng "Lịch sử sửa đổi" của Colab giúp tôi theo dõi chính xác thành viên nào vừa viết thêm dòng code nào.</li>
-                    <li><strong>Github (Quản lý phiên bản):</strong> Đóng vai trò là kho lưu trữ sản phẩm cuối, giúp khôi phục các phiên bản cũ nếu code mới bị lỗi (Bug).</li>
-                </ul>
+                <iframe src="./bai4.pdf" class="pdf-viewer" title="Bài 4"></iframe>
             </div>
             <div class="modal-footer">
-                <a href="./bai4.pdf" download class="download-btn"><i class="fa-solid fa-download"></i> Tải xuống bai4.pdf</a>
+                <a href="./bai4.pdf" download class="download-btn primary-action"><i class="fa-solid fa-download"></i> Tải xuống bai4.pdf</a>
             </div>
         </div>
     </div>
 
+    <!-- Modal Bài 5 -->
     <div id="modal-bai5" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('modal-bai5')">&times;</span>
-            <h2>Bài 5: Sáng tạo nội dung với AI</h2>
+            <h2>Bài 5: Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung</h2>
             <div class="modal-body">
-                <h3>Trưng bày sản phẩm hoàn thiện được hỗ trợ bởi AI</h3>
-                <p>AI không làm thay toàn bộ, nhưng AI đóng vai trò là bệ phóng ý tưởng và công cụ trực quan hóa tuyệt vời trong dự án "Tác động của AI đối với nhân sự IT".</p>
+                <h3 class="pdf-section-title">1. Báo cáo quá trình sử dụng AI (Nòng cốt)</h3>
+                <iframe src="./bai5.pdf" class="pdf-viewer" style="min-height: 800px;" title="Báo cáo AI"></iframe>
                 
-                <h4>1. Infographic tổng quan (Idea từ DALL-E, thiết kế lại bằng Canva AI)</h4>
+                <h3 class="pdf-section-title">2. Kịch bản Video</h3>
+                <iframe src="./kich-ban-lms1-bai5.pdf" class="pdf-viewer" style="min-height: 800px;" title="Kịch bản LMS"></iframe>
+                
+                <h3 class="pdf-section-title">3. Slide thuyết trình</h3>
+                <iframe src="./ai-impact-on-it-talent-quality-in-vietnam-bai5.pdf" class="pdf-viewer" style="min-height: 600px;" title="Slide"></iframe>
+                
+                <h3 class="pdf-section-title">4. Infographic</h3>
                 <img src="./chatgpt-image-23_19_33-30-thg-4-2026-bai5.png" alt="Infographic tác động của AI" class="modal-img">
-                
-                <h4>2. Báo cáo & Kịch bản (Gemini hỗ trợ lên dàn ý logic)</h4>
-                <p>Quá trình lên kịch bản video thay vì mất 2 ngày, nhóm chỉ tốn 3 tiếng nhờ Gemini vạch ra sườn bố cục Cơ hội - Thách thức rất cân bằng.</p>
             </div>
             <div class="modal-footer">
-                <a href="./bai5.pdf" download class="download-btn" style="background-color: #e74c3c;"><i class="fa-solid fa-star"></i> Tải xuống Báo cáo quá trình sử dụng AI</a>
-                <a href="./kich-ban-lms1-bai5.pdf" download class="download-btn"><i class="fa-solid fa-download"></i> Tải Kịch bản (PDF)</a>
-                <a href="./ai-impact-on-it-talent-quality-in-vietnam-bai5.pdf" download class="download-btn"><i class="fa-solid fa-download"></i> Tải Slide (PDF)</a>
+                <a href="./bai5.pdf" download class="download-btn primary-action"><i class="fa-solid fa-star"></i> Tải Báo cáo (bai5.pdf)</a>
+                <a href="./kich-ban-lms1-bai5.pdf" download class="download-btn"><i class="fa-solid fa-file-pdf"></i> Kịch bản</a>
+                <a href="./ai-impact-on-it-talent-quality-in-vietnam-bai5.pdf" download class="download-btn"><i class="fa-solid fa-file-powerpoint"></i> Slide</a>
+                <a href="./chatgpt-image-23_19_33-30-thg-4-2026-bai5.png" download class="download-btn"><i class="fa-solid fa-image"></i> Infographic</a>
             </div>
         </div>
     </div>
 
+    <!-- Modal Bài 6 -->
     <div id="modal-bai6" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal('modal-bai6')">&times;</span>
-            <h2>Bài 6: AI có trách nhiệm trong học tập và nghiên cứu</h2>
+            <h2>Bài 6: Sử dụng AI có trách nhiệm trong học tập và nghiên cứu</h2>
             <div class="modal-body">
-                <h3>Tư duy phản biện về việc ứng dụng AI</h3>
-                <p>Nghiên cứu tài liệu khoa học cho thấy: dùng AI sửa cú pháp code giúp tăng tốc độ đáng kể, nhưng nếu lạm dụng "copy-paste", sinh viên sẽ dính bẫy "học tập hời hợt" (superficial learning). Người học rất dễ ảo tưởng rằng mình giỏi vì "code chạy được", nhưng thực chất họ sẽ tê liệt hoàn toàn khi xử lý các lỗi phức tạp như rò rỉ bộ nhớ (memory leak) ở dưới tầng sâu của hệ thống.</p>
-                
-                <h3>Bộ quy tắc 6 bước sử dụng AI có trách nhiệm</h3>
-                <ul>
-                    <li><strong>1. Khởi xướng (Brainstorming First):</strong> Tự lên cấu trúc ý tưởng trước khi hỏi AI.</li>
-                    <li><strong>2. Tự mã hóa (Self-Coding):</strong> Chỉ dùng AI để debug hoặc học cú pháp mới, tuyệt đối không chép khối lệnh hoàn chỉnh nếu không hiểu bản chất.</li>
-                    <li><strong>3. Kiểm chứng chéo (Fact-checking):</strong> Luôn đối chiếu công thức, số liệu toán học do AI sinh ra với giáo trình.</li>
-                    <li><strong>4. Bảo mật:</strong> Không đưa đề thi bảo mật hoặc mã nguồn dự án riêng tư của công ty/nhóm lên công cụ AI công cộng.</li>
-                    <li><strong>5. Minh bạch (Transparency):</strong> Ghi chú rõ ràng (Trích dẫn) phần nào trong báo cáo được tạo ra dưới sự hỗ trợ của AI nào.</li>
-                    <li><strong>6. Làm chủ (Ownership):</strong> Chịu trách nhiệm 100% về hệ quả của sản phẩm cuối cùng. Không đổ lỗi do "AI làm sai".</li>
-                </ul>
-
-                <h3>Đề xuất giải pháp cho môi trường học thuật</h3>
-                <p>Thay vì nghiêm cấm AI (điều bất khả thi), nhà trường (UET) nên mở các buổi Seminar hướng dẫn sinh viên kỹ thuật <i>Prompt Engineering</i> đúng cách. Hãy dạy sinh viên cách biến AI thành "Người đánh giá mã nguồn" (Code Reviewer) khắt khe, thay vì dùng nó làm "Người lập trình hộ".</p>
+                <iframe src="./bai6.pdf" class="pdf-viewer" title="Bài 6"></iframe>
             </div>
             <div class="modal-footer">
-                <a href="./bai6.pdf" download class="download-btn"><i class="fa-solid fa-download"></i> Tải xuống bai6.pdf</a>
+                <a href="./bai6.pdf" download class="download-btn primary-action"><i class="fa-solid fa-download"></i> Tải xuống bai6.pdf</a>
             </div>
         </div>
     </div>
 
+    <!-- TỔNG KẾT & ĐÁNH GIÁ -->
     <section id="reflection">
         <h2 class="section-title">Tổng kết & Đánh giá bản thân</h2>
         <div class="reflection-grid">
             <div class="reflection-card">
-                <h3><i class="fa-solid fa-lightbulb" style="color: #f1c40f; margin-right: 10px;"></i>Trải nghiệm & Bài học lớn nhất</h3>
+                <h3><i class="fa-solid fa-lightbulb" style="color: #f59e0b;"></i> Trải nghiệm & Bài học</h3>
                 <p>Qua dự án Portfolio này và học phần Công nghệ số, điều tôi tâm đắc nhất là sự thay đổi hoàn toàn về tư duy. Trước đây, tôi coi việc lập trình là gõ từng dòng code một cách thủ công. Hiện tại, tôi nhận ra mình cần dịch chuyển từ vai trò một "thợ gõ code" sang một "kỹ sư giải quyết vấn đề". Khả năng tư duy hệ thống và cách ra lệnh (prompt) cho AI mới là chìa khóa tạo nên sự khác biệt.</p>
             </div>
-            <div class="reflection-card">
-                <h3><i class="fa-solid fa-brain" style="color: #3498db; margin-right: 10px;"></i>Sự phát triển Kỹ năng số</h3>
+            <div class="reflection-card" style="border-top-color: var(--secondary-color);">
+                <h3><i class="fa-solid fa-microchip" style="color: var(--secondary-color);"></i> Kỹ năng số phát triển</h3>
                 <p>Tôi đã thành thạo quy trình làm việc hiện đại: từ quản lý tệp tin khoa học trên không gian số, khai thác sức mạnh của toán tử tìm kiếm, cho đến khả năng đồng bộ làm việc nhóm trên Discord/Github/Colab. Việc làm chủ các công cụ AI (Gemini, DALL-E, Canva) giúp tôi tăng gấp đôi năng suất làm bài tập lớn, nhưng vẫn đảm bảo tính nguyên bản qua các quy tắc kiểm chứng (Fact-checking).</p>
             </div>
-            <div class="reflection-card">
-                <h3><i class="fa-solid fa-rocket" style="color: #e74c3c; margin-right: 10px;"></i>Áp dụng vào tương lai</h3>
+            <div class="reflection-card" style="border-top-color: #ef4444;">
+                <h3><i class="fa-solid fa-rocket" style="color: #ef4444;"></i> Định hướng tương lai</h3>
                 <p>Trong các học kỳ tới tại UET, tôi sẽ áp dụng triệt để bộ quy tắc "Sử dụng AI có trách nhiệm" vào các môn học chuyên sâu như Cấu trúc dữ liệu hay Hệ điều hành. Tôi tự tin dùng AI để debug lỗi rò rỉ bộ nhớ con trỏ, giải thích các luồng thuật toán phức tạp, nhưng tuyệt đối tuân thủ liêm chính học thuật để bảo vệ tư duy cốt lõi của một kỹ sư IT.</p>
             </div>
         </div>
     </section>
 
     <section id="contact" class="contact-section">
-        <h2 class="section-title">Liên hệ</h2>
+        <h2 class="section-title">Kết nối với tôi</h2>
         <div class="contact-info">
-            <p><strong>Email:</strong> 25020681@vnu.edu.vn</p>
-            <p><strong>Số điện thoại:</strong> 0364780745</p>
+            <p><i class="fa-solid fa-envelope" style="color: var(--secondary-color); margin-right: 8px;"></i> <strong>25020681@vnu.edu.vn</strong></p>
+            <p><i class="fa-solid fa-phone" style="color: var(--secondary-color); margin-right: 8px;"></i> <strong>0364780745</strong></p>
         </div>
         
         <div class="social-links">
@@ -764,13 +801,14 @@
     </section>
 
     <footer>
-        <p>&copy; 2026 Ngô Bảo Lộc. Thiết kế cho học phần Công nghệ số và Trí tuệ nhân tạo.</p>
+        <p>&copy; 2026 Ngô Bảo Lộc. Thiết kế dành cho học phần Công nghệ số và Trí tuệ nhân tạo.</p>
     </footer>
 
+    <!-- Script điều khiển Modal -->
     <script>
         // Mở modal
         function openModal(modalId) {
-            document.getElementById(modalId).style.display = 'block';
+            document.getElementById(modalId).style.display = 'flex';
             document.body.style.overflow = 'hidden'; // Ngăn cuộn trang nền
         }
 
@@ -787,6 +825,19 @@
                 document.body.style.overflow = 'auto';
             }
         }
+        
+        // Đóng modal bằng nút ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                const modals = document.getElementsByClassName('modal');
+                for (let i = 0; i < modals.length; i++) {
+                    if (modals[i].style.display === 'flex') {
+                        modals[i].style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                    }
+                }
+            }
+        });
     </script>
 </body>
 </html>
